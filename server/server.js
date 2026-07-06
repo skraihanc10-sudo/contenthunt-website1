@@ -255,6 +255,6 @@ app.get('/admin/*', (req, res) => res.sendFile(path.join(__dirname, 'admin', 'in
 app.use(express.static(ROOT_DIR));
 
 app.listen(PORT, () => {
-  console.log(`CONTENT HUNT server running at http://localhost:${PORT}`);
+  console.log(`XYZ DIGITAL SOLUTION server running at http://localhost:${PORT}`);
   console.log(`Admin dashboard at http://localhost:${PORT}/admin`);
 });

@@ -19,7 +19,7 @@
   ],
   "team": [
     { "id": "t1", "name": "Mojahidul Islam", "role": "CEO", "gender": "male", "bio": "Leads the company's overall vision and strategy, making sure every client gets real, measurable growth." },
-    { "id": "t2", "name": "Anthony", "role": "Founder", "gender": "male", "bio": "Built CONTENT HUNT LLC from the ground up around one idea — trust, visibility, and conversion under one roof." },
+    { "id": "t2", "name": "Anthony", "role": "Founder", "gender": "male", "bio": "Built XYZ DIGITAL SOLUTION from the ground up around one idea — trust, visibility, and conversion under one roof." },
     { "id": "t3", "name": "Matthew", "role": "Manager", "gender": "male", "bio": "Keeps every project on track, coordinating the team so clients get consistent, on-time results." },
     { "id": "t4", "name": "Rayhan YT", "role": "Management", "gender": "male", "bio": "Oversees day-to-day operations, making sure every client request is handled smoothly and on time." },
     { "id": "t5", "name": "MS Gianna", "role": "Team Member", "gender": "female", "bio": "Supports client projects day to day, making sure every detail is handled with care and consistency." },
@@ -29,7 +29,7 @@
   "reviews": [
     { "id": "r1", "name": "Sarah R.", "role": "Owner, Local Retail Store", "rating": 5, "text": "Our Google reviews went from almost nothing to a steady stream of 5-star feedback within weeks. The Trust Building team handled everything — even the one negative review that came in was responded to so professionally it actually won the customer back.", "approved": true, "source": "seed", "createdAt": "2026-01-01T00:00:00.000Z" },
     { "id": "r2", "name": "David K.", "role": "Marketing Lead, Fitness Brand", "rating": 5, "text": "The promo video they produced for us looked like something out of a big-budget campaign, not a small business ad. Editing, color grading, sound — all on point. Engagement on our social pages jumped almost immediately.", "approved": true, "source": "seed", "createdAt": "2026-01-01T00:00:00.000Z" },
-    { "id": "r3", "name": "Priya N.", "role": "Founder, E-commerce Store", "rating": 5, "text": "Our old website was slow and outdated — customers were bouncing before they even saw what we offered. CONTENT HUNT rebuilt it fast, clean, and mobile-friendly, and they still handle maintenance so we never have to worry about it.", "approved": true, "source": "seed", "createdAt": "2026-01-01T00:00:00.000Z" },
+    { "id": "r3", "name": "Priya N.", "role": "Founder, E-commerce Store", "rating": 5, "text": "Our old website was slow and outdated — customers were bouncing before they even saw what we offered. XYZ DIGITAL SOLUTION rebuilt it fast, clean, and mobile-friendly, and they still handle maintenance so we never have to worry about it.", "approved": true, "source": "seed", "createdAt": "2026-01-01T00:00:00.000Z" },
     { "id": "r4", "name": "James M.", "role": "Co-Founder, Startup", "rating": 5, "text": "What sold us was not having to juggle three different agencies — trust, video, and web all came from one team who actually communicated with each other. Transparent pricing from day one, no surprises.", "approved": true, "source": "seed", "createdAt": "2026-01-01T00:00:00.000Z" }
   ],
   "footer": {
