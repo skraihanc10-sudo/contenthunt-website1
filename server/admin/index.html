@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CONTENT HUNT LLC — Admin Dashboard</title>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Sora:wght@400;600;700;800&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js" defer></script>
+<link rel="stylesheet" href="admin.css">
+</head>
+<body>
+
+<!-- LOGIN SCREEN -->
+<div id="loginScreen" class="login-screen">
+  <form id="loginForm" class="login-box">
+    <span class="login-mark">
+      <svg viewBox="0 0 44 44" fill="none" aria-hidden="true">
+        <path d="M8 24.5C11.8 24.5 13.6 15.2 21 14.6" stroke="#04121A" stroke-width="1.3" stroke-linecap="round" opacity="0.4"/>
+        <path d="M12.5 27.5V21" stroke="#04121A" stroke-width="3" stroke-linecap="round"/>
+        <path d="M22 27.5V13.5" stroke="#04121A" stroke-width="3" stroke-linecap="round"/>
+        <path d="M31.5 27.5V18" stroke="#04121A" stroke-width="3" stroke-linecap="round"/>
+        <circle cx="21.3" cy="14" r="1.7" fill="#04121A"/>
+      </svg>
+    </span>
+    <h1>Admin sign in</h1>
+    <p class="login-sub">CONTENT HUNT LLC — content dashboard</p>
+    <label>Username<input type="text" id="loginUsername" autocomplete="username" required></label>
+    <label>Password<input type="password" id="loginPassword" autocomplete="current-password" required></label>
+    <p id="loginError" class="form-error" hidden></p>
+    <button type="submit" class="btn-primary">Sign in</button>
+  </form>
+</div>
+
+<!-- DASHBOARD -->
+<div id="dashboard" class="dashboard" hidden>
+  <aside class="sidebar">
+    <div class="sidebar-brand">
+      <span class="login-mark" style="width:32px;height:32px;">
+        <svg viewBox="0 0 44 44" fill="none" aria-hidden="true">
+          <path d="M8 24.5C11.8 24.5 13.6 15.2 21 14.6" stroke="#04121A" stroke-width="1.3" stroke-linecap="round" opacity="0.4"/>
+          <path d="M12.5 27.5V21" stroke="#04121A" stroke-width="3" stroke-linecap="round"/>
+          <path d="M22 27.5V13.5" stroke="#04121A" stroke-width="3" stroke-linecap="round"/>
+          <path d="M31.5 27.5V18" stroke="#04121A" stroke-width="3" stroke-linecap="round"/>
+          <circle cx="21.3" cy="14" r="1.7" fill="#04121A"/>
+        </svg>
+      </span>
+      <span>Admin</span>
+    </div>
+    <nav class="sidebar-nav">
+      <button class="nav-btn active" data-panel="panel-hero"><i data-lucide="layout-panel-top"></i> Hero</button>
+      <button class="nav-btn" data-panel="panel-contact"><i data-lucide="phone"></i> Contact info</button>
+      <button class="nav-btn" data-panel="panel-why"><i data-lucide="sparkles"></i> Why choose us</button>
+      <button class="nav-btn" data-panel="panel-team"><i data-lucide="users"></i> Team</button>
+      <button class="nav-btn" data-panel="panel-reviews"><i data-lucide="star"></i> Reviews <span id="pendingBadge" class="nav-badge" hidden>0</span></button>
+      <button class="nav-btn" data-panel="panel-footer"><i data-lucide="layout-list"></i> Footer</button>
+      <button class="nav-btn" data-panel="panel-account"><i data-lucide="lock"></i> Account</button>
+    </nav>
+    <a href="/" target="_blank" class="view-site"><i data-lucide="external-link"></i> View live site</a>
+    <button id="logoutBtn" class="logout-btn"><i data-lucide="log-out"></i> Log out</button>
+  </aside>
+
+  <main class="content">
+    <div id="toast" class="toast" hidden></div>
+
+    <!-- HERO -->
+    <section id="panel-hero" class="panel">
+      <h2>Hero section</h2>
+      <p class="panel-sub">The badge line and headline visitors see first.</p>
+      <label>Badge text<input type="text" id="heroBadge" maxlength="120"></label>
+      <label>Headline (before the highlighted part)<input type="text" id="heroPrefix" maxlength="120"></label>
+      <label>Headline (highlighted / gradient part)<input type="text" id="heroAccent" maxlength="120"></label>
+      <label>Subtext<textarea id="heroSub" rows="3" maxlength="300"></textarea></label>
+      <button class="btn-primary save-btn" data-save="hero">Save hero section</button>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="panel-contact" class="panel" hidden>
+      <h2>Contact info</h2>
+      <p class="panel-sub">Used across the contact section, footer, and floating WhatsApp button.</p>
+      <label>Email<input type="email" id="contactEmail" maxlength="120"></label>
+      <label>Phone (display format)<input type="text" id="contactPhone" maxlength="40" placeholder="+1 (520) 355-8870"></label>
+      <label>WhatsApp number (digits only, with country code)<input type="text" id="contactWhatsapp" maxlength="20" placeholder="15203558870"></label>
+      <label>Facebook page URL<input type="url" id="contactFacebook" maxlength="200"></label>
+      <button class="btn-primary save-btn" data-save="contact">Save contact info</button>
+    </section>
+
+    <!-- WHY -->
+    <section id="panel-why" class="panel" hidden>
+      <h2>Why choose us</h2>
+      <p class="panel-sub">The 4 cards shown in the "Why choose us" section.</p>
+      <div id="whyList" class="card-list"></div>
+      <button class="btn-primary save-btn" data-save="why">Save why-choose-us cards</button>
+    </section>
+
+    <!-- TEAM -->
+    <section id="panel-team" class="panel" hidden>
+      <h2>Team members</h2>
+      <p class="panel-sub">Shown in the "Our people" section, with a gender icon avatar.</p>
+      <div id="teamList" class="card-list"></div>
+      <button class="btn-outline" id="addTeamBtn"><i data-lucide="plus"></i> Add team member</button>
+    </section>
+
+    <!-- REVIEWS -->
+    <section id="panel-reviews" class="panel" hidden>
+      <h2>Client reviews</h2>
+      <p class="panel-sub">Visitor-submitted reviews need your approval before they appear on the site.</p>
+      <div id="reviewsList" class="card-list"></div>
+      <button class="btn-outline" id="addReviewBtn"><i data-lucide="plus"></i> Add review manually</button>
+    </section>
+
+    <!-- FOOTER -->
+    <section id="panel-footer" class="panel" hidden>
+      <h2>Footer</h2>
+      <label>Brand description<textarea id="footerDesc" rows="2" maxlength="240"></textarea></label>
+      <label>Response-time note<input type="text" id="footerResponse" maxlength="100"></label>
+      <label>Bottom tagline<input type="text" id="footerTagline" maxlength="120"></label>
+      <label>Pricing note (contact section)<textarea id="footerPricing" rows="2" maxlength="240"></textarea></label>
+      <button class="btn-primary save-btn" data-save="footer">Save footer</button>
+    </section>
+
+    <!-- ACCOUNT -->
+    <section id="panel-account" class="panel" hidden>
+      <h2>Account security</h2>
+      <p class="panel-sub">Change the password used to sign in to this dashboard.</p>
+      <label>Current password<input type="password" id="curPassword"></label>
+      <label>New password (min 8 characters)<input type="password" id="newPassword"></label>
+      <p id="pwError" class="form-error" hidden></p>
+      <button class="btn-primary" id="changePwBtn">Update password</button>
+    </section>
+  </main>
+</div>
+
+<!-- Templates -->
+<template id="whyCardTpl">
+  <div class="edit-card">
+    <div class="edit-card-row">
+      <label>Icon name (lucide)<input type="text" class="why-icon" maxlength="40"></label>
+      <label>Title<input type="text" class="why-title" maxlength="60"></label>
+    </div>
+    <label>Description<textarea class="why-desc" rows="2" maxlength="220"></textarea></label>
+  </div>
+</template>
+
+<template id="teamCardTpl">
+  <div class="edit-card" data-id="">
+    <div class="edit-card-row">
+      <label>Name<input type="text" class="team-name" maxlength="60"></label>
+      <label>Role<input type="text" class="team-role" maxlength="60"></label>
+    </div>
+    <div class="edit-card-row">
+      <label>Gender icon
+        <select class="team-gender">
+          <option value="male">Male</option>
+          <option value="female">Female</option>
+        </select>
+      </label>
+    </div>
+    <label>Bio<textarea class="team-bio" rows="2" maxlength="220"></textarea></label>
+    <div class="edit-card-actions">
+      <button class="btn-sm-primary team-save"><i data-lucide="check"></i> Save</button>
+      <button class="btn-sm-danger team-delete"><i data-lucide="trash-2"></i> Remove</button>
+    </div>
+  </div>
+</template>
+
+<template id="reviewCardTpl">
+  <div class="edit-card" data-id="">
+    <div class="review-meta-row">
+      <span class="review-status"></span>
+      <span class="review-date"></span>
+    </div>
+    <div class="edit-card-row">
+      <label>Name<input type="text" class="review-name" maxlength="60"></label>
+      <label>Role / business<input type="text" class="review-role" maxlength="60"></label>
+    </div>
+    <label>Rating (1-5)<input type="number" class="review-rating" min="1" max="5"></label>
+    <label>Review text<textarea class="review-text" rows="3" maxlength="500"></textarea></label>
+    <div class="edit-card-actions">
+      <button class="btn-sm-primary review-approve"><i data-lucide="check"></i> Approve &amp; save</button>
+      <button class="btn-sm-danger review-delete"><i data-lucide="trash-2"></i> Delete</button>
+    </div>
+  </div>
+</template>
+
+<script src="admin.js" defer></script>
+</body>
+</html>

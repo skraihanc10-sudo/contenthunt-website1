@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CONTENT HUNT LLC — Trust. Video. Web Presence.</title>
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Sora:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js" defer></script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="top"></div>
+
+<!-- NAV -->
+<nav class="navbar">
+  <a href="#top" class="logo">
+    <span class="logo-mark">
+      <svg viewBox="0 0 44 44" fill="none" aria-hidden="true">
+        <path d="M8 24.5C11.8 24.5 13.6 15.2 21 14.6" stroke="#04121A" stroke-width="1.3" stroke-linecap="round" opacity="0.4"/>
+        <path d="M12.5 27.5V21" stroke="#04121A" stroke-width="3" stroke-linecap="round"/>
+        <path d="M22 27.5V13.5" stroke="#04121A" stroke-width="3" stroke-linecap="round"/>
+        <path d="M31.5 27.5V18" stroke="#04121A" stroke-width="3" stroke-linecap="round"/>
+        <circle cx="21.3" cy="14" r="1.7" fill="#04121A"/>
+      </svg>
+    </span>
+    <span class="logo-text">CONTENT&nbsp;HUNT <span class="logo-sub">LLC</span></span>
+  </a>
+  <div class="nav-links" id="navLinks">
+    <a href="#top">Home</a>
+    <a href="#about">About Us</a>
+    <a href="#contact" class="btn btn-primary btn-sm">Get Started <i data-lucide="arrow-right"></i></a>
+  </div>
+  <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">
+    <i data-lucide="menu"></i>
+  </button>
+</nav>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="hero-grid"></div>
+  <div class="hero-orb hero-orb-1"></div>
+  <div class="hero-orb hero-orb-2"></div>
+  <div class="hero-inner">
+    <h1 id="heroHeadline">We turn businesses into brands people <span class="grad">see, trust, and choose.</span></h1>
+    <p class="hero-sub" id="heroSubText">We help businesses build visibility, earn trust, and convert visitors into loyal customers.</p>
+    <div class="hero-cta">
+      <a href="#contact" class="btn btn-primary">Get Started <i data-lucide="arrow-right"></i></a>
+      <a href="#trust" class="btn btn-outline">Explore Services</a>
+    </div>
+
+    <div class="posline">
+      <button class="posline-card" data-modal="video">
+        <span class="posline-icon"><i data-lucide="video"></i></span>
+        <span>
+          <span class="posline-title">Video Production</span>
+          <span class="posline-sub">Creates visibility</span>
+        </span>
+      </button>
+      <button class="posline-card" data-modal="trust">
+        <span class="posline-icon"><i data-lucide="shield-check"></i></span>
+        <span>
+          <span class="posline-title">Trust Building</span>
+          <span class="posline-sub">Builds trust</span>
+        </span>
+      </button>
+      <button class="posline-card" data-modal="web">
+        <span class="posline-icon"><i data-lucide="monitor"></i></span>
+        <span>
+          <span class="posline-title">Web Presence</span>
+          <span class="posline-sub">Drives conversion</span>
+        </span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- SERVICE MODAL -->
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal-box" id="modalBox">
+    <button class="modal-close" id="modalClose" aria-label="Close"><i data-lucide="x"></i></button>
+    <span class="modal-icon" id="modalIcon"><i data-lucide="shield-check"></i></span>
+    <h3 id="modalTitle"></h3>
+    <div class="modal-tagline" id="modalTagline"></div>
+    <p class="modal-body" id="modalBody"></p>
+    <a href="#contact" class="btn btn-primary" id="modalCta"></a>
+  </div>
+</div>
+
+<!-- SERVICES SECTION HEADER -->
+<section class="section-intro">
+  <span class="eyebrow">What we do</span>
+  <h2>Three services. One growth partner.</h2>
+</section>
+
+<!-- PILLARS -->
+<section class="pillars">
+
+  <div class="pillar" id="trust">
+    <div class="pillar-num">01</div>
+    <div class="pillar-main">
+      <span class="icon-box"><i data-lucide="shield-check"></i></span>
+      <h3>Trust Building</h3>
+      <div class="tagline">So people trust you before they even talk to you.</div>
+      <p class="desc">We build a positive review-growth strategy from real customers and manage your reputation across every platform — so new customers trust you at first glance.</p>
+      <a href="#contact" class="btn btn-ghost">Build my trust <i data-lucide="arrow-right"></i></a>
+    </div>
+    <div class="pillar-items">
+      <div class="items-label">What's included</div>
+      <div class="pill-list">
+        <span class="pill"><i data-lucide="check"></i>Google Maps Review Growth</span>
+        <span class="pill"><i data-lucide="check"></i>Facebook Review Growth</span>
+        <span class="pill"><i data-lucide="check"></i>Website Review Growth</span>
+        <span class="pill"><i data-lucide="check"></i>Trustpilot Review Growth</span>
+        <span class="pill"><i data-lucide="check"></i>GMB Review Growth</span>
+        <span class="pill"><i data-lucide="check"></i>Multi-Platform Review Growth</span>
+        <span class="pill"><i data-lucide="check"></i>Review Response Management</span>
+        <span class="pill"><i data-lucide="check"></i>Negative Review Recovery</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="pillar" id="video">
+    <div class="pillar-num">02</div>
+    <div class="pillar-main">
+      <span class="icon-box"><i data-lucide="video"></i></span>
+      <h3>Video Production</h3>
+      <div class="tagline">So people see, understand, and engage.</div>
+      <p class="desc">Turning an ordinary video into a professional one is our job — editing, color grading, and sound, all handled together, start to finish.</p>
+      <a href="#contact" class="btn btn-ghost">Produce my content <i data-lucide="arrow-right"></i></a>
+    </div>
+    <div class="pillar-items">
+      <div class="items-label">What's included</div>
+      <div class="pill-list">
+        <span class="pill"><i data-lucide="check"></i>Commercial & Ad Films</span>
+        <span class="pill"><i data-lucide="check"></i>Corporate Video Production</span>
+        <span class="pill"><i data-lucide="check"></i>Sponsorship & Brand Videos</span>
+        <span class="pill"><i data-lucide="check"></i>Event & Meeting Coverage</span>
+        <span class="pill"><i data-lucide="check"></i>Viral Shorts & Reels Production</span>
+        <span class="pill"><i data-lucide="check"></i>Social Media Video Content (TikTok, Instagram, YouTube Shorts)</span>
+        <span class="pill"><i data-lucide="check"></i>Professional Video Editing (Raw Footage to Final Cut)</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="pillar" id="web">
+    <div class="pillar-num">03</div>
+    <div class="pillar-main">
+      <span class="icon-box"><i data-lucide="monitor"></i></span>
+      <h3>Web Presence</h3>
+      <div class="tagline">So people interact professionally — and convert.</div>
+      <p class="desc">We manage the entire website lifecycle. Whether it's building something new or fixing any issue with an existing site, we handle it all from one place.</p>
+      <a href="#contact" class="btn btn-ghost">Build my website <i data-lucide="arrow-right"></i></a>
+    </div>
+    <div class="pillar-items">
+      <div class="items-label">What's included</div>
+      <div class="pill-list">
+        <span class="pill"><i data-lucide="check"></i>E-commerce Website</span>
+        <span class="pill"><i data-lucide="check"></i>Dynamic Website</span>
+        <span class="pill"><i data-lucide="check"></i>Portfolio Website</span>
+        <span class="pill"><i data-lucide="check"></i>Custom Web Application</span>
+        <span class="pill"><i data-lucide="check"></i>Corporate Website</span>
+        <span class="pill"><i data-lucide="check"></i>Static Website</span>
+        <span class="pill"><i data-lucide="check"></i>Landing Page</span>
+      </div>
+    </div>
+  </div>
+
+</section>
+
+<!-- WHY CHOOSE US -->
+<section class="why-section" id="why">
+  <div class="why-inner">
+    <span class="eyebrow">Why choose us</span>
+    <h2 class="why-heading">"We stay long after the work is done — building, fixing, upgrading, <span class="grad">always by your side."</span></h2>
+
+    <div class="why-grid" id="whyGrid">
+      <div class="why-card">
+        <span class="icon-box"><i data-lucide="layers"></i></span>
+        <h3>All-in-One Agency</h3>
+        <p>Trust, video, and website — all three from one place. No need to find separate people for each.</p>
+      </div>
+      <div class="why-card">
+        <span class="icon-box"><i data-lucide="users"></i></span>
+        <h3>Expert Team</h3>
+        <p>Experienced, skilled people work on every service — no shortcuts.</p>
+      </div>
+      <div class="why-card">
+        <span class="icon-box"><i data-lucide="target"></i></span>
+        <h3>Result-Focused Approach</h3>
+        <p>Not just getting the work done — making sure your business is actually growing is our goal.</p>
+      </div>
+      <div class="why-card">
+        <span class="icon-box"><i data-lucide="badge-dollar-sign"></i></span>
+        <h3>Transparent Pricing</h3>
+        <p>We explain the full scope of work and price upfront — every cost is clear from the start. Work begins only on mutual agreement, transparently.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT US -->
+<section class="about-section" id="about">
+  <div class="about-box">
+    <span class="eyebrow">About us</span>
+    <h2>We don't just deliver services — we become your business's <span class="grad">growth partner.</span></h2>
+    <p class="about-desc">Our agency focuses on three core things — helping people trust your business (Trust Building), see and engage with it (Video Production), and interact with it professionally so they convert into customers (Web Presence). We believe real growth never comes from a single service — it takes trust, visibility, and a professional presence working together. That's why we bring all three under one roof, so you never have to look for separate people to handle each one.</p>
+    <div class="quote-box">
+      <i data-lucide="quote"></i>
+      <p>From small to large — we help every business become the most professional, trustworthy version of itself online.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT / CTA -->
+<section class="contact-section" id="contact">
+  <div class="contact-box">
+    <h2>Let's grow your business.</h2>
+    <p id="pricingNoteText">Pricing depends on your business's needs and the scope of work — contact us for full details.</p>
+    <div class="contact-cta">
+      <a href="mailto:hello@contenthunt.xyz" class="btn btn-primary js-mail-link"><i data-lucide="mail"></i> Email Us</a>
+      <a href="https://wa.me/15203558870" target="_blank" rel="noopener" class="btn btn-whatsapp js-whatsapp-link"><i data-lucide="message-circle"></i> WhatsApp</a>
+      <a href="https://www.facebook.com/contenthunt.ltd" target="_blank" rel="noopener" class="btn btn-outline js-facebook-link"><svg class="icon-facebook" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22 12.06C22 6.48 17.52 2 11.94 2 6.36 2 1.88 6.48 1.88 12.06c0 5.02 3.66 9.19 8.44 9.94v-7.03H7.9v-2.91h2.42V9.91c0-2.39 1.42-3.71 3.6-3.71 1.04 0 2.13.19 2.13.19v2.34h-1.2c-1.18 0-1.55.73-1.55 1.48v1.78h2.64l-.42 2.91h-2.22V22c4.78-.75 8.44-4.92 8.44-9.94z"/></svg> Facebook</a>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section class="reviews-section" id="reviews">
+  <div class="reviews-head">
+    <div>
+      <span class="eyebrow">Client reviews</span>
+      <h2>What our clients say.</h2>
+    </div>
+    <button class="btn btn-outline" id="writeReviewBtn"><i data-lucide="pencil-line"></i> Write a review</button>
+  </div>
+  <div class="reviews-grid" id="reviewsGrid">
+    <div class="review-card">
+      <div class="review-stars"><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i></div>
+      <p class="review-text">Our Google reviews went from almost nothing to a steady stream of 5-star feedback within weeks. The Trust Building team handled everything — even the one negative review that came in was responded to so professionally it actually won the customer back.</p>
+      <div class="review-author">
+        <span class="review-avatar">SR</span>
+        <div>
+          <div class="review-name">Sarah R.</div>
+          <div class="review-meta">Owner, Local Retail Store</div>
+        </div>
+      </div>
+    </div>
+    <div class="review-card">
+      <div class="review-stars"><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i></div>
+      <p class="review-text">The promo video they produced for us looked like something out of a big-budget campaign, not a small business ad. Editing, color grading, sound — all on point. Engagement on our social pages jumped almost immediately.</p>
+      <div class="review-author">
+        <span class="review-avatar">DK</span>
+        <div>
+          <div class="review-name">David K.</div>
+          <div class="review-meta">Marketing Lead, Fitness Brand</div>
+        </div>
+      </div>
+    </div>
+    <div class="review-card">
+      <div class="review-stars"><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i></div>
+      <p class="review-text">Our old website was slow and outdated — customers were bouncing before they even saw what we offered. CONTENT HUNT rebuilt it fast, clean, and mobile-friendly, and they still handle maintenance so we never have to worry about it.</p>
+      <div class="review-author">
+        <span class="review-avatar">PN</span>
+        <div>
+          <div class="review-name">Priya N.</div>
+          <div class="review-meta">Founder, E-commerce Store</div>
+        </div>
+      </div>
+    </div>
+    <div class="review-card">
+      <div class="review-stars"><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i></div>
+      <p class="review-text">What sold us was not having to juggle three different agencies — trust, video, and web all came from one team who actually communicated with each other. Transparent pricing from day one, no surprises.</p>
+      <div class="review-author">
+        <span class="review-avatar">JM</span>
+        <div>
+          <div class="review-name">James M.</div>
+          <div class="review-meta">Co-Founder, Startup</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WRITE REVIEW MODAL -->
+<div class="modal-overlay" id="reviewOverlay">
+  <div class="modal-box review-modal-box" id="reviewModalBox">
+    <button class="modal-close" id="reviewModalClose" aria-label="Close"><i data-lucide="x"></i></button>
+    <span class="modal-icon"><i data-lucide="pencil-line"></i></span>
+    <h3>Write a review</h3>
+    <div class="modal-tagline">Worked with us? Share your experience.</div>
+    <form id="reviewForm" class="review-form">
+      <label>
+        Your name
+        <input type="text" id="reviewName" required maxlength="60" placeholder="Your name">
+      </label>
+      <label>
+        Business / role <span class="optional">(optional)</span>
+        <input type="text" id="reviewRole" maxlength="60" placeholder="e.g. Owner, ABC Store">
+      </label>
+      <label>
+        Rating
+        <div class="star-picker" id="starPicker">
+          <button type="button" data-star="1" aria-label="1 star"><i data-lucide="star"></i></button>
+          <button type="button" data-star="2" aria-label="2 stars"><i data-lucide="star"></i></button>
+          <button type="button" data-star="3" aria-label="3 stars"><i data-lucide="star"></i></button>
+          <button type="button" data-star="4" aria-label="4 stars"><i data-lucide="star"></i></button>
+          <button type="button" data-star="5" aria-label="5 stars"><i data-lucide="star"></i></button>
+        </div>
+      </label>
+      <label>
+        Your review
+        <textarea id="reviewText" required maxlength="400" rows="4" placeholder="Tell us about your experience..."></textarea>
+      </label>
+      <button type="submit" class="btn btn-primary">Submit review <i data-lucide="arrow-right"></i></button>
+    </form>
+  </div>
+</div>
+
+<!-- TEAM -->
+<section class="team-section" id="team">
+  <span class="eyebrow">Our people</span>
+  <h2>The team behind CONTENT HUNT LLC.</h2>
+  <div class="team-grid" id="teamGrid">
+    <div class="team-card">
+      <span class="team-avatar avatar-male"><i data-lucide="mars"></i></span>
+      <h3>Mojahidul Islam</h3>
+      <div class="team-role">CEO</div>
+      <p>Leads the company's overall vision and strategy, making sure every client gets real, measurable growth.</p>
+    </div>
+    <div class="team-card">
+      <span class="team-avatar avatar-male"><i data-lucide="mars"></i></span>
+      <h3>Anthony</h3>
+      <div class="team-role">Founder</div>
+      <p>Built CONTENT HUNT LLC from the ground up around one idea — trust, visibility, and conversion under one roof.</p>
+    </div>
+    <div class="team-card">
+      <span class="team-avatar avatar-male"><i data-lucide="mars"></i></span>
+      <h3>Matthew</h3>
+      <div class="team-role">Manager</div>
+      <p>Keeps every project on track, coordinating the team so clients get consistent, on-time results.</p>
+    </div>
+    <div class="team-card">
+      <span class="team-avatar avatar-male"><i data-lucide="mars"></i></span>
+      <h3>Rayhan YT</h3>
+      <div class="team-role">Management</div>
+      <p>Oversees day-to-day operations, making sure every client request is handled smoothly and on time.</p>
+    </div>
+    <div class="team-card">
+      <span class="team-avatar avatar-female"><i data-lucide="venus"></i></span>
+      <h3>MS Gianna</h3>
+      <div class="team-role">Team Member</div>
+      <p>Supports client projects day to day, making sure every detail is handled with care and consistency.</p>
+    </div>
+    <div class="team-card">
+      <span class="team-avatar avatar-female"><i data-lucide="venus"></i></span>
+      <h3>MS Gloria</h3>
+      <div class="team-role">Team Member</div>
+      <p>Works closely with clients throughout each project, keeping communication smooth and results on point.</p>
+    </div>
+    <div class="team-card">
+      <span class="team-avatar avatar-female"><i data-lucide="venus"></i></span>
+      <h3>MS Amelia</h3>
+      <div class="team-role">Team Member</div>
+      <p>Helps coordinate client requests and daily tasks, keeping every project moving forward smoothly.</p>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section class="experience-section" id="experience">
+  <div class="experience-box">
+    <span class="experience-badge">5+</span>
+    <h2>Five Years of Professional Experience</h2>
+    <p class="experience-desc">For over four years, we've been professionally serving businesses of every kind. In that time, we've worked on countless projects — from small local businesses to large-scale clients — understanding each client's unique needs and delivering the right solution for them. That experience has taught us which strategies work, which don't, and how to move a business toward growth quickly and effectively. For us, every project means learning something new and putting it to even better use for the next client — and that's how, year after year, we've made our service more mature and more reliable.</p>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-top">
+    <div class="footer-brand">
+      <div class="logo">
+        <span class="logo-mark">
+      <svg viewBox="0 0 44 44" fill="none" aria-hidden="true">
+        <path d="M8 24.5C11.8 24.5 13.6 15.2 21 14.6" stroke="#04121A" stroke-width="1.3" stroke-linecap="round" opacity="0.4"/>
+        <path d="M12.5 27.5V21" stroke="#04121A" stroke-width="3" stroke-linecap="round"/>
+        <path d="M22 27.5V13.5" stroke="#04121A" stroke-width="3" stroke-linecap="round"/>
+        <path d="M31.5 27.5V18" stroke="#04121A" stroke-width="3" stroke-linecap="round"/>
+        <circle cx="21.3" cy="14" r="1.7" fill="#04121A"/>
+      </svg>
+    </span>
+        <span class="logo-text">CONTENT&nbsp;HUNT <span class="logo-sub">LLC</span></span>
+      </div>
+      <p id="footerDescText">Trust Building, Video Production, and Web Presence — everything a business needs for online growth, all in one place.</p>
+      <p class="footer-response"><i data-lucide="clock"></i> <span id="footerResponseText">We usually respond within a few hours.</span></p>
+      <div class="footer-social">
+        <a href="https://www.facebook.com/contenthunt.ltd" target="_blank" rel="noopener" aria-label="Facebook" class="js-facebook-link"><svg class="icon-facebook" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22 12.06C22 6.48 17.52 2 11.94 2 6.36 2 1.88 6.48 1.88 12.06c0 5.02 3.66 9.19 8.44 9.94v-7.03H7.9v-2.91h2.42V9.91c0-2.39 1.42-3.71 3.6-3.71 1.04 0 2.13.19 2.13.19v2.34h-1.2c-1.18 0-1.55.73-1.55 1.48v1.78h2.64l-.42 2.91h-2.22V22c4.78-.75 8.44-4.92 8.44-9.94z"/></svg></a>
+        <a href="https://wa.me/15203558870" target="_blank" rel="noopener" aria-label="WhatsApp" class="js-whatsapp-link"><i data-lucide="message-circle"></i></a>
+        <a href="mailto:hello@contenthunt.xyz" aria-label="Email" class="js-mail-link"><i data-lucide="mail"></i></a>
+      </div>
+    </div>
+    <div class="footer-cols">
+      <div class="footer-col">
+        <div class="footer-col-title">Services</div>
+        <a href="#trust">Trust Building</a>
+        <a href="#video">Video Production</a>
+        <a href="#web">Web Presence</a>
+      </div>
+      <div class="footer-col">
+        <div class="footer-col-title">Company</div>
+        <a href="#why">Why Choose Us</a>
+        <a href="#about">About Us</a>
+        <a href="#team">Our Team</a>
+        <a href="#reviews">Client Reviews</a>
+        <a href="#contact">Contact</a>
+      </div>
+      <div class="footer-col">
+        <div class="footer-col-title">Get in touch</div>
+        <a href="mailto:hello@contenthunt.xyz" class="js-mail-link"><i data-lucide="mail"></i> <span class="js-mail-text">hello@contenthunt.xyz</span></a>
+        <a href="tel:+15203558870" class="js-phone-link"><i data-lucide="phone"></i> <span class="js-phone-text">+1 (520) 355-8870</span></a>
+        <a href="https://wa.me/15203558870" target="_blank" rel="noopener" class="js-whatsapp-link"><i data-lucide="message-circle"></i> WhatsApp</a>
+        <a href="https://www.facebook.com/contenthunt.ltd" target="_blank" rel="noopener" class="js-facebook-link"><svg class="icon-facebook" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22 12.06C22 6.48 17.52 2 11.94 2 6.36 2 1.88 6.48 1.88 12.06c0 5.02 3.66 9.19 8.44 9.94v-7.03H7.9v-2.91h2.42V9.91c0-2.39 1.42-3.71 3.6-3.71 1.04 0 2.13.19 2.13.19v2.34h-1.2c-1.18 0-1.55.73-1.55 1.48v1.78h2.64l-.42 2.91h-2.22V22c4.78-.75 8.44-4.92 8.44-9.94z"/></svg> Facebook</a>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    © 2026 CONTENT HUNT LLC. All rights reserved.
+    <div class="footer-phone js-phone-text">+1 (520) 355-8870</div>
+    <div class="footer-tagline"><span class="badge-dot"></span> <span id="footerTaglineText">Trust · Video · Web Presence — all in one place</span></div>
+  </div>
+</footer>
+
+<a href="https://wa.me/15203558870" target="_blank" rel="noopener" class="whatsapp-fab js-whatsapp-link" aria-label="Chat on WhatsApp">
+  <i data-lucide="message-circle"></i>
+</a>
+
+<button class="back-to-top" id="backToTop" aria-label="Back to top"><i data-lucide="arrow-up"></i></button>
+
+<script src="script.js"></script>
+</body>
+</html>

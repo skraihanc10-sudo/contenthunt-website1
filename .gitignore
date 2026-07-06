@@ -1,0 +1,6 @@
+node_modules/
+*.log
+contenthunt-app.zip
+server/data/admin.json
+.vscode/
+.claude/
