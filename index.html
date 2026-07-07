@@ -224,9 +224,40 @@
       <a href="mailto:hello@contenthunt.xyz" class="btn btn-primary js-mail-link"><i data-lucide="mail"></i> Email Us</a>
       <a href="https://wa.me/15203558870" target="_blank" rel="noopener" class="btn btn-whatsapp js-whatsapp-link"><i data-lucide="message-circle"></i> WhatsApp</a>
       <a href="https://www.facebook.com/contenthunt.ltd" target="_blank" rel="noopener" class="btn btn-outline js-facebook-link"><svg class="icon-facebook" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22 12.06C22 6.48 17.52 2 11.94 2 6.36 2 1.88 6.48 1.88 12.06c0 5.02 3.66 9.19 8.44 9.94v-7.03H7.9v-2.91h2.42V9.91c0-2.39 1.42-3.71 3.6-3.71 1.04 0 2.13.19 2.13.19v2.34h-1.2c-1.18 0-1.55.73-1.55 1.48v1.78h2.64l-.42 2.91h-2.22V22c4.78-.75 8.44-4.92 8.44-9.94z"/></svg> Facebook</a>
+      <button type="button" class="btn btn-outline" id="openPaymentBtn"><i data-lucide="credit-card"></i> Make a Payment</button>
     </div>
   </div>
 </section>
+
+<!-- PAYMENT MODAL -->
+<div class="modal-overlay" id="paymentOverlay">
+  <div class="modal-box review-modal-box" id="paymentModalBox">
+    <button class="modal-close" id="paymentModalClose" aria-label="Close"><i data-lucide="x"></i></button>
+    <span class="modal-icon"><i data-lucide="credit-card"></i></span>
+    <h3>Make a payment</h3>
+    <div class="modal-tagline">Starting a project or settling an invoice? Pay securely below.</div>
+    <form id="paymentForm" class="review-form">
+      <label>
+        Your name
+        <input type="text" id="payName" required maxlength="80" placeholder="Your name">
+      </label>
+      <label>
+        Email <span class="optional">(receipt sent here)</span>
+        <input type="email" id="payEmail" required maxlength="120" placeholder="you@example.com">
+      </label>
+      <label>
+        Amount (USD)
+        <input type="number" id="payAmount" required min="1" step="0.01" placeholder="e.g. 500">
+      </label>
+      <label>
+        Note <span class="optional">(optional)</span>
+        <textarea id="payNote" maxlength="300" rows="3" placeholder="What's this payment for?"></textarea>
+      </label>
+      <button type="submit" class="btn btn-primary" id="payButton">Continue to secure payment <i data-lucide="arrow-right"></i></button>
+    </form>
+    <p class="pay-secured"><i data-lucide="lock"></i> Payments are processed securely by Stripe. We never see or store your card details.</p>
+  </div>
+</div>
 
 <!-- REVIEWS -->
 <section class="reviews-section" id="reviews">
@@ -426,6 +457,11 @@
         <a href="https://www.facebook.com/contenthunt.ltd" target="_blank" rel="noopener" class="js-facebook-link"><svg class="icon-facebook" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22 12.06C22 6.48 17.52 2 11.94 2 6.36 2 1.88 6.48 1.88 12.06c0 5.02 3.66 9.19 8.44 9.94v-7.03H7.9v-2.91h2.42V9.91c0-2.39 1.42-3.71 3.6-3.71 1.04 0 2.13.19 2.13.19v2.34h-1.2c-1.18 0-1.55.73-1.55 1.48v1.78h2.64l-.42 2.91h-2.22V22c4.78-.75 8.44-4.92 8.44-9.94z"/></svg> Facebook</a>
       </div>
     </div>
+  </div>
+  <div class="payment-badges">
+    <span class="payment-badge"><i data-lucide="credit-card"></i> Visa</span>
+    <span class="payment-badge"><i data-lucide="credit-card"></i> Mastercard</span>
+    <span class="payment-badge"><i data-lucide="shield-check"></i> Secured by Stripe</span>
   </div>
   <div class="footer-bottom">
     © 2026 XYZ DIGITAL SOLUTION. All rights reserved.

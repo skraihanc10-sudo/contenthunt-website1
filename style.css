@@ -952,6 +952,41 @@ i[data-lucide] { width: 18px; height: 18px; display: inline-block; }
 }
 .footer-tagline .badge-dot { flex-shrink: 0; }
 
+.payment-badges {
+  max-width: var(--max-width);
+  margin: 28px auto 0;
+  padding-top: 22px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.payment-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(255,255,255,0.1);
+  background: rgba(255,255,255,0.03);
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--text-dim);
+}
+.payment-badge i { width: 14px; height: 14px; color: var(--accent); }
+
+.pay-secured {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 18px;
+  font-size: 12.5px;
+  color: var(--text-dimmer);
+  line-height: 1.5;
+}
+.pay-secured i { width: 15px; height: 15px; flex-shrink: 0; color: var(--accent); }
+
 /* Reveal animation */
 [data-reveal] { opacity: 0; transform: translateY(24px); transition: opacity 0.7s ease, transform 0.7s ease; }
 [data-reveal].visible { opacity: 1; transform: none; }

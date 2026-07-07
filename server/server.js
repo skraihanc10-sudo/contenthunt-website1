@@ -4,6 +4,8 @@ const crypto = require('crypto');
 const express = require('express');
 const session = require('express-session');
 const bcrypt = require('bcryptjs');
+const nodemailer = require('nodemailer');
+const stripe = process.env.STRIPE_SECRET_KEY ? require('stripe')(process.env.STRIPE_SECRET_KEY) : null;
 
 const ROOT_DIR = path.join(__dirname, '..');
 const DATA_DIR = process.env.DATA_DIR || path.join(__dirname, 'data');
@@ -34,6 +36,11 @@ if (!fs.existsSync(ADMIN_FILE)) {
 }
 
 const app = express();
+
+// Stripe webhook needs the raw request body for signature verification,
+// so it must be registered before the global express.json() parser.
+app.post('/api/payments/webhook', express.raw({ type: 'application/json' }), handleStripeWebhook);
+
 app.use(express.json());
 app.use(session({
   secret: process.env.SESSION_SECRET || crypto.randomBytes(32).toString('hex'),
@@ -72,6 +79,140 @@ function publicContent() {
 function newId(prefix) {
   return prefix + '_' + Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
 }
+
+// ---------- Email (invoices sent from your own domain mailbox via SMTP) ----------
+let mailer = null;
+function getMailer() {
+  if (mailer) return mailer;
+  if (!process.env.SMTP_HOST || !process.env.SMTP_USER || !process.env.SMTP_PASS) return null;
+  mailer = nodemailer.createTransport({
+    host: process.env.SMTP_HOST,
+    port: Number(process.env.SMTP_PORT || 587),
+    secure: Number(process.env.SMTP_PORT) === 465,
+    auth: { user: process.env.SMTP_USER, pass: process.env.SMTP_PASS }
+  });
+  return mailer;
+}
+
+async function sendMail({ to, subject, html }) {
+  const transporter = getMailer();
+  if (!transporter) {
+    console.log('SMTP not configured — skipping email:', subject, 'to', to);
+    return;
+  }
+  const from = process.env.SMTP_FROM || process.env.SMTP_USER;
+  await transporter.sendMail({ from, to, subject, html });
+}
+
+function formatMoney(amountInCents, currency) {
+  return `${(amountInCents / 100).toFixed(2)} ${currency.toUpperCase()}`;
+}
+
+// ---------- Payments (Stripe) ----------
+app.post('/api/payments/create-checkout-session', async (req, res) => {
+  if (!stripe) return res.status(503).json({ error: 'Payments are not configured yet.' });
+
+  const { clientName, clientEmail, amount, note } = req.body || {};
+  const amountNumber = Number(amount);
+  if (!clientName || !clientEmail || !Number.isFinite(amountNumber) || amountNumber < 1) {
+    return res.status(400).json({ error: 'Name, email, and a valid amount are required.' });
+  }
+
+  const content = readContent();
+  const origin = `${req.protocol}://${req.get('host')}`;
+
+  try {
+    const session = await stripe.checkout.sessions.create({
+      mode: 'payment',
+      payment_method_types: ['card'],
+      customer_email: clientEmail,
+      line_items: [{
+        price_data: {
+          currency: 'usd',
+          unit_amount: Math.round(amountNumber * 100),
+          product_data: {
+            name: `Payment to ${content.footer.description ? 'XYZ DIGITAL SOLUTION' : 'our team'}`,
+            description: note ? note.slice(0, 300) : 'Project payment'
+          }
+        },
+        quantity: 1
+      }],
+      metadata: { clientName: clientName.slice(0, 80), clientEmail: clientEmail.slice(0, 120), note: (note || '').slice(0, 300) },
+      success_url: `${origin}/#payment-success`,
+      cancel_url: `${origin}/#payment`
+    });
+    res.json({ url: session.url });
+  } catch (err) {
+    console.error('Stripe checkout error:', err.message);
+    res.status(500).json({ error: 'Could not start payment. Please try again.' });
+  }
+});
+
+async function handleStripeWebhook(req, res) {
+  if (!stripe || !process.env.STRIPE_WEBHOOK_SECRET) return res.status(503).end();
+
+  let event;
+  try {
+    event = stripe.webhooks.constructEvent(req.body, req.headers['stripe-signature'], process.env.STRIPE_WEBHOOK_SECRET);
+  } catch (err) {
+    console.error('Stripe webhook signature verification failed:', err.message);
+    return res.status(400).send(`Webhook Error: ${err.message}`);
+  }
+
+  if (event.type === 'checkout.session.completed') {
+    const session = event.data.object;
+    const clientName = session.metadata?.clientName || 'Client';
+    const clientEmail = session.metadata?.clientEmail || session.customer_details?.email || '';
+    const note = session.metadata?.note || '';
+    const amount = session.amount_total;
+    const currency = session.currency;
+
+    const content = readContent();
+    content.payments = content.payments || [];
+    content.payments.unshift({
+      id: newId('pay'),
+      clientName,
+      clientEmail,
+      note,
+      amount,
+      currency,
+      stripeSessionId: session.id,
+      createdAt: new Date().toISOString()
+    });
+    writeContent(content);
+
+    const companyName = 'XYZ DIGITAL SOLUTION';
+    const amountStr = formatMoney(amount, currency);
+
+    sendMail({
+      to: clientEmail,
+      subject: `Payment received — ${companyName}`,
+      html: `<p>Hi ${clientName},</p>
+        <p>We've received your payment of <b>${amountStr}</b>. Thank you for working with ${companyName}!</p>
+        ${note ? `<p><b>Note:</b> ${note}</p>` : ''}
+        <p>We'll be in touch shortly to get started.</p>
+        <p>— ${companyName}</p>`
+    }).catch(e => console.error('Client invoice email failed:', e.message));
+
+    sendMail({
+      to: content.contact.email,
+      subject: `New payment received — ${amountStr}`,
+      html: `<p>New payment received:</p>
+        <ul>
+          <li><b>From:</b> ${clientName} (${clientEmail})</li>
+          <li><b>Amount:</b> ${amountStr}</li>
+          <li><b>Note:</b> ${note || '—'}</li>
+        </ul>`
+    }).catch(e => console.error('Admin notification email failed:', e.message));
+  }
+
+  res.json({ received: true });
+}
+
+app.get('/admin/api/payments', requireAuth, (req, res) => {
+  const content = readContent();
+  res.json(content.payments || []);
+});
 
 // ---------- Public API ----------
 app.get('/api/content', (req, res) => {

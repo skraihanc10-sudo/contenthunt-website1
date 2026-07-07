@@ -204,6 +204,66 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   });
 
+  // ---------- Payments ----------
+  const paymentOverlay = document.getElementById('paymentOverlay');
+  const openPaymentBtn = document.getElementById('openPaymentBtn');
+  const paymentModalClose = document.getElementById('paymentModalClose');
+  const paymentForm = document.getElementById('paymentForm');
+  const payButton = document.getElementById('payButton');
+
+  function openPaymentModal() {
+    paymentOverlay.classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+  function closePaymentModal() {
+    paymentOverlay.classList.remove('open');
+    document.body.style.overflow = '';
+  }
+  openPaymentBtn.addEventListener('click', openPaymentModal);
+  paymentModalClose.addEventListener('click', closePaymentModal);
+  paymentOverlay.addEventListener('click', e => { if (e.target === paymentOverlay) closePaymentModal(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && paymentOverlay.classList.contains('open')) closePaymentModal(); });
+
+  function showPaymentNotice(message, isError) {
+    let notice = paymentForm.querySelector('.form-notice');
+    if (!notice) {
+      notice = document.createElement('p');
+      notice.className = 'form-notice';
+      paymentForm.appendChild(notice);
+    }
+    notice.textContent = message;
+    notice.style.color = isError ? '#F16B6B' : 'var(--accent)';
+  }
+
+  paymentForm.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const clientName = document.getElementById('payName').value.trim();
+    const clientEmail = document.getElementById('payEmail').value.trim();
+    const amount = document.getElementById('payAmount').value;
+    const note = document.getElementById('payNote').value.trim();
+    if (!clientName || !clientEmail || !amount) return;
+
+    payButton.disabled = true;
+    payButton.textContent = 'Redirecting to secure payment…';
+    showPaymentNotice('');
+
+    try {
+      const res = await fetch('/api/payments/create-checkout-session', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ clientName, clientEmail, amount, note })
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || 'Could not start payment.');
+      window.location.href = data.url;
+    } catch (err) {
+      showPaymentNotice(err.message, true);
+      payButton.disabled = false;
+      payButton.innerHTML = 'Continue to secure payment <i data-lucide="arrow-right"></i>';
+      if (window.lucide) lucide.createIcons();
+    }
+  });
+
   // ---------- Team rendering ----------
   const teamGrid = document.getElementById('teamGrid');
   function buildTeamCard(member) {
