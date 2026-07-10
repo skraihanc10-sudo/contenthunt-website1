@@ -5,6 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>XYZ DIGITAL SOLUTION — Trust. Video. Web Presence.</title>
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="apple-touch-icon" href="logo-square.svg">
+<meta property="og:title" content="XYZ DIGITAL SOLUTION — Digital Growth Partner">
+<meta property="og:description" content="We help businesses build visibility, earn trust, and convert visitors into loyal customers.">
+<meta property="og:image" content="logo-square.svg">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="logo-square.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Sora:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -19,12 +25,13 @@
 <nav class="navbar">
   <a href="#top" class="logo">
     <span class="logo-mark">
-      <svg viewBox="0 0 44 44" fill="none" aria-hidden="true">
-        <path d="M8 24.5C11.8 24.5 13.6 15.2 21 14.6" stroke="#04121A" stroke-width="1.3" stroke-linecap="round" opacity="0.4"/>
-        <path d="M12.5 27.5V21" stroke="#04121A" stroke-width="3" stroke-linecap="round"/>
-        <path d="M22 27.5V13.5" stroke="#04121A" stroke-width="3" stroke-linecap="round"/>
-        <path d="M31.5 27.5V18" stroke="#04121A" stroke-width="3" stroke-linecap="round"/>
-        <circle cx="21.3" cy="14" r="1.7" fill="#04121A"/>
+      <svg viewBox="0 0 44 44" aria-hidden="true">
+        <rect width="44" height="44" rx="12" fill="#5FEAE8"/>
+        <path d="M9,31 C12,31 13,26 16.5,23 C19,21 21,17.5 22.5,13.5" stroke="#3D9B98" stroke-width="2.6" stroke-linecap="round" fill="none"/>
+        <rect x="12.5" y="21" width="4" height="14" rx="2" fill="#0A1420"/>
+        <rect x="20.5" y="13" width="4" height="22" rx="2" fill="#0A1420"/>
+        <circle cx="22.5" cy="12.5" r="2.9" fill="#0A1420"/>
+        <rect x="28.5" y="25" width="4" height="10" rx="2" fill="#0A1420"/>
       </svg>
     </span>
     <span class="logo-text">XYZ&nbsp;DIGITAL <span class="logo-sub">SOLUTION</span></span>
@@ -44,6 +51,20 @@
   <div class="hero-grid"></div>
   <div class="hero-orb hero-orb-1"></div>
   <div class="hero-orb hero-orb-2"></div>
+
+  <div class="growth-badge" aria-hidden="true">
+    <svg class="growth-badge-arrow" viewBox="0 0 170 100" fill="none">
+      <polyline points="6,86 44,58 72,72 140,18" stroke="url(#growthArrowGrad)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M118 13 L146 15 L139 42 Z" fill="#6FFFEA"/>
+      <defs>
+        <linearGradient id="growthArrowGrad" x1="0" y1="1" x2="1" y2="0">
+          <stop offset="0" stop-color="#00E6D6"/>
+          <stop offset="1" stop-color="#6FFFEA"/>
+        </linearGradient>
+      </defs>
+    </svg>
+  </div>
+
   <div class="hero-inner">
     <h1 id="heroHeadline">We turn businesses into brands people <span class="grad">see, trust, and choose.</span></h1>
     <p class="hero-sub" id="heroSubText">We help businesses build visibility, earn trust, and convert visitors into loyal customers.</p>
@@ -78,6 +99,48 @@
   </div>
 </header>
 
+<!-- DIGITAL MARKETING SERVICES -->
+<section class="section-intro">
+  <span class="eyebrow">What we offer</span>
+  <h2>Our digital marketing services.</h2>
+</section>
+<section class="services-section" id="services">
+  <div class="services-inner">
+    <div class="services-grid" id="servicesGrid">
+      <a href="#contact" class="service-card">
+        <span class="icon-box"><i data-lucide="map-pin"></i></span>
+        <h3>Local SEO</h3>
+        <p>Rank higher in local search results.</p>
+      </a>
+      <a href="#contact" class="service-card">
+        <span class="icon-box"><i data-lucide="store"></i></span>
+        <h3>Google Business Profile</h3>
+        <p>Optimize &amp; manage for better visibility.</p>
+      </a>
+      <a href="#contact" class="service-card">
+        <span class="icon-box"><i data-lucide="star"></i></span>
+        <h3>Google Reviews Management</h3>
+        <p>Get more 5-star reviews &amp; build trust.</p>
+      </a>
+      <a href="#contact" class="service-card">
+        <span class="icon-box"><i data-lucide="share-2"></i></span>
+        <h3>Social Media Marketing</h3>
+        <p>Engage audience &amp; grow your brand.</p>
+      </a>
+      <a href="#contact" class="service-card">
+        <span class="icon-box"><i data-lucide="file-text"></i></span>
+        <h3>Content Marketing</h3>
+        <p>Attract, inform &amp; convert customers.</p>
+      </a>
+      <a href="#contact" class="service-card">
+        <span class="icon-box"><i data-lucide="megaphone"></i></span>
+        <h3>Paid Ads (PPC)</h3>
+        <p>Get quality leads &amp; maximum ROI.</p>
+      </a>
+    </div>
+  </div>
+</section>
+
 <!-- SERVICE MODAL -->
 <div class="modal-overlay" id="modalOverlay">
   <div class="modal-box" id="modalBox">
@@ -93,7 +156,7 @@
 <!-- SERVICES SECTION HEADER -->
 <section class="section-intro">
   <span class="eyebrow">What we do</span>
-  <h2>Three services. One growth partner.</h2>
+  <h2>One growth partner.</h2>
 </section>
 
 <!-- PILLARS -->
@@ -215,49 +278,44 @@
   </div>
 </section>
 
+<!-- GROWTH STATS -->
+<section class="growth-stats-section" id="growth-stats">
+  <div class="growth-stats-grid">
+    <a href="#contact" class="growth-stat">
+      <span class="icon-box"><i data-lucide="target"></i></span>
+      <h3>Rank Higher on Google</h3>
+      <p>Be visible where your customers are searching.</p>
+    </a>
+    <a href="#contact" class="growth-stat">
+      <span class="icon-box"><i data-lucide="users"></i></span>
+      <h3>Get More Customers</h3>
+      <p>Convert searches into loyal customers.</p>
+    </a>
+    <a href="#contact" class="growth-stat">
+      <span class="icon-box"><i data-lucide="star"></i></span>
+      <h3>Build Trust &amp; Credibility</h3>
+      <p>5-star reviews bring more trust and more clicks.</p>
+    </a>
+    <a href="#contact" class="growth-stat">
+      <span class="icon-box"><i data-lucide="trending-up"></i></span>
+      <h3>Grow Your Business</h3>
+      <p>Sustainable growth with proven digital strategies.</p>
+    </a>
+  </div>
+</section>
+
 <!-- CONTACT / CTA -->
 <section class="contact-section" id="contact">
   <div class="contact-box">
     <h2>Let's grow your business.</h2>
     <p id="pricingNoteText">Pricing depends on your business's needs and the scope of work — contact us for full details.</p>
     <div class="contact-cta">
-      <a href="mailto:hello@contenthunt.xyz" class="btn btn-primary js-mail-link"><i data-lucide="mail"></i> Email Us</a>
-      <a href="https://wa.me/15203558870" target="_blank" rel="noopener" class="btn btn-whatsapp js-whatsapp-link"><i data-lucide="message-circle"></i> WhatsApp</a>
-      <a href="https://www.facebook.com/contenthunt.ltd" target="_blank" rel="noopener" class="btn btn-outline js-facebook-link"><svg class="icon-facebook" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22 12.06C22 6.48 17.52 2 11.94 2 6.36 2 1.88 6.48 1.88 12.06c0 5.02 3.66 9.19 8.44 9.94v-7.03H7.9v-2.91h2.42V9.91c0-2.39 1.42-3.71 3.6-3.71 1.04 0 2.13.19 2.13.19v2.34h-1.2c-1.18 0-1.55.73-1.55 1.48v1.78h2.64l-.42 2.91h-2.22V22c4.78-.75 8.44-4.92 8.44-9.94z"/></svg> Facebook</a>
-      <button type="button" class="btn btn-outline" id="openPaymentBtn"><i data-lucide="credit-card"></i> Make a Payment</button>
+      <a href="mailto:support@xyzdigitalsolution.com" class="btn btn-primary js-mail-link"><i data-lucide="mail"></i> Email Us</a>
+      <a href="https://wa.me/8801775299956" target="_blank" rel="noopener" class="btn btn-whatsapp js-whatsapp-link"><i data-lucide="message-circle"></i> WhatsApp</a>
+      <a href="https://www.facebook.com/xyzdigitalsolution2026/" target="_blank" rel="noopener" class="btn btn-outline js-facebook-link"><svg class="icon-facebook" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22 12.06C22 6.48 17.52 2 11.94 2 6.36 2 1.88 6.48 1.88 12.06c0 5.02 3.66 9.19 8.44 9.94v-7.03H7.9v-2.91h2.42V9.91c0-2.39 1.42-3.71 3.6-3.71 1.04 0 2.13.19 2.13.19v2.34h-1.2c-1.18 0-1.55.73-1.55 1.48v1.78h2.64l-.42 2.91h-2.22V22c4.78-.75 8.44-4.92 8.44-9.94z"/></svg> Facebook</a>
     </div>
   </div>
 </section>
-
-<!-- PAYMENT MODAL -->
-<div class="modal-overlay" id="paymentOverlay">
-  <div class="modal-box review-modal-box" id="paymentModalBox">
-    <button class="modal-close" id="paymentModalClose" aria-label="Close"><i data-lucide="x"></i></button>
-    <span class="modal-icon"><i data-lucide="credit-card"></i></span>
-    <h3>Make a payment</h3>
-    <div class="modal-tagline">Starting a project or settling an invoice? Pay securely below.</div>
-    <form id="paymentForm" class="review-form">
-      <label>
-        Your name
-        <input type="text" id="payName" required maxlength="80" placeholder="Your name">
-      </label>
-      <label>
-        Email <span class="optional">(receipt sent here)</span>
-        <input type="email" id="payEmail" required maxlength="120" placeholder="you@example.com">
-      </label>
-      <label>
-        Amount (USD)
-        <input type="number" id="payAmount" required min="1" step="0.01" placeholder="e.g. 500">
-      </label>
-      <label>
-        Note <span class="optional">(optional)</span>
-        <textarea id="payNote" maxlength="300" rows="3" placeholder="What's this payment for?"></textarea>
-      </label>
-      <button type="submit" class="btn btn-primary" id="payButton">Continue to secure payment <i data-lucide="arrow-right"></i></button>
-    </form>
-    <p class="pay-secured"><i data-lucide="lock"></i> Payments are processed securely by Stripe. We never see or store your card details.</p>
-  </div>
-</div>
 
 <!-- REVIEWS -->
 <section class="reviews-section" id="reviews">
@@ -416,12 +474,13 @@
     <div class="footer-brand">
       <div class="logo">
         <span class="logo-mark">
-      <svg viewBox="0 0 44 44" fill="none" aria-hidden="true">
-        <path d="M8 24.5C11.8 24.5 13.6 15.2 21 14.6" stroke="#04121A" stroke-width="1.3" stroke-linecap="round" opacity="0.4"/>
-        <path d="M12.5 27.5V21" stroke="#04121A" stroke-width="3" stroke-linecap="round"/>
-        <path d="M22 27.5V13.5" stroke="#04121A" stroke-width="3" stroke-linecap="round"/>
-        <path d="M31.5 27.5V18" stroke="#04121A" stroke-width="3" stroke-linecap="round"/>
-        <circle cx="21.3" cy="14" r="1.7" fill="#04121A"/>
+      <svg viewBox="0 0 44 44" aria-hidden="true">
+        <rect width="44" height="44" rx="12" fill="#5FEAE8"/>
+        <path d="M9,31 C12,31 13,26 16.5,23 C19,21 21,17.5 22.5,13.5" stroke="#3D9B98" stroke-width="2.6" stroke-linecap="round" fill="none"/>
+        <rect x="12.5" y="21" width="4" height="14" rx="2" fill="#0A1420"/>
+        <rect x="20.5" y="13" width="4" height="22" rx="2" fill="#0A1420"/>
+        <circle cx="22.5" cy="12.5" r="2.9" fill="#0A1420"/>
+        <rect x="28.5" y="25" width="4" height="10" rx="2" fill="#0A1420"/>
       </svg>
     </span>
         <span class="logo-text">XYZ&nbsp;DIGITAL <span class="logo-sub">SOLUTION</span></span>
@@ -429,9 +488,9 @@
       <p id="footerDescText">Trust Building, Video Production, and Web Presence — everything a business needs for online growth, all in one place.</p>
       <p class="footer-response"><i data-lucide="clock"></i> <span id="footerResponseText">We usually respond within a few hours.</span></p>
       <div class="footer-social">
-        <a href="https://www.facebook.com/contenthunt.ltd" target="_blank" rel="noopener" aria-label="Facebook" class="js-facebook-link"><svg class="icon-facebook" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22 12.06C22 6.48 17.52 2 11.94 2 6.36 2 1.88 6.48 1.88 12.06c0 5.02 3.66 9.19 8.44 9.94v-7.03H7.9v-2.91h2.42V9.91c0-2.39 1.42-3.71 3.6-3.71 1.04 0 2.13.19 2.13.19v2.34h-1.2c-1.18 0-1.55.73-1.55 1.48v1.78h2.64l-.42 2.91h-2.22V22c4.78-.75 8.44-4.92 8.44-9.94z"/></svg></a>
-        <a href="https://wa.me/15203558870" target="_blank" rel="noopener" aria-label="WhatsApp" class="js-whatsapp-link"><i data-lucide="message-circle"></i></a>
-        <a href="mailto:hello@contenthunt.xyz" aria-label="Email" class="js-mail-link"><i data-lucide="mail"></i></a>
+        <a href="https://www.facebook.com/xyzdigitalsolution2026/" target="_blank" rel="noopener" aria-label="Facebook" class="js-facebook-link"><svg class="icon-facebook" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22 12.06C22 6.48 17.52 2 11.94 2 6.36 2 1.88 6.48 1.88 12.06c0 5.02 3.66 9.19 8.44 9.94v-7.03H7.9v-2.91h2.42V9.91c0-2.39 1.42-3.71 3.6-3.71 1.04 0 2.13.19 2.13.19v2.34h-1.2c-1.18 0-1.55.73-1.55 1.48v1.78h2.64l-.42 2.91h-2.22V22c4.78-.75 8.44-4.92 8.44-9.94z"/></svg></a>
+        <a href="https://wa.me/8801775299956" target="_blank" rel="noopener" aria-label="WhatsApp" class="js-whatsapp-link"><i data-lucide="message-circle"></i></a>
+        <a href="mailto:support@xyzdigitalsolution.com" aria-label="Email" class="js-mail-link"><i data-lucide="mail"></i></a>
       </div>
     </div>
     <div class="footer-cols">
@@ -451,26 +510,21 @@
       </div>
       <div class="footer-col">
         <div class="footer-col-title">Get in touch</div>
-        <a href="mailto:hello@contenthunt.xyz" class="js-mail-link"><i data-lucide="mail"></i> <span class="js-mail-text">hello@contenthunt.xyz</span></a>
-        <a href="tel:+15203558870" class="js-phone-link"><i data-lucide="phone"></i> <span class="js-phone-text">+1 (520) 355-8870</span></a>
-        <a href="https://wa.me/15203558870" target="_blank" rel="noopener" class="js-whatsapp-link"><i data-lucide="message-circle"></i> WhatsApp</a>
-        <a href="https://www.facebook.com/contenthunt.ltd" target="_blank" rel="noopener" class="js-facebook-link"><svg class="icon-facebook" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22 12.06C22 6.48 17.52 2 11.94 2 6.36 2 1.88 6.48 1.88 12.06c0 5.02 3.66 9.19 8.44 9.94v-7.03H7.9v-2.91h2.42V9.91c0-2.39 1.42-3.71 3.6-3.71 1.04 0 2.13.19 2.13.19v2.34h-1.2c-1.18 0-1.55.73-1.55 1.48v1.78h2.64l-.42 2.91h-2.22V22c4.78-.75 8.44-4.92 8.44-9.94z"/></svg> Facebook</a>
+        <a href="mailto:support@xyzdigitalsolution.com" class="js-mail-link"><i data-lucide="mail"></i> <span class="js-mail-text">support@xyzdigitalsolution.com</span></a>
+        <a href="tel:+8801775299956" class="js-phone-link"><i data-lucide="phone"></i> <span class="js-phone-text">+880 1775-299956</span></a>
+        <a href="https://wa.me/8801775299956" target="_blank" rel="noopener" class="js-whatsapp-link"><i data-lucide="message-circle"></i> WhatsApp</a>
+        <a href="https://www.facebook.com/xyzdigitalsolution2026/" target="_blank" rel="noopener" class="js-facebook-link"><svg class="icon-facebook" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22 12.06C22 6.48 17.52 2 11.94 2 6.36 2 1.88 6.48 1.88 12.06c0 5.02 3.66 9.19 8.44 9.94v-7.03H7.9v-2.91h2.42V9.91c0-2.39 1.42-3.71 3.6-3.71 1.04 0 2.13.19 2.13.19v2.34h-1.2c-1.18 0-1.55.73-1.55 1.48v1.78h2.64l-.42 2.91h-2.22V22c4.78-.75 8.44-4.92 8.44-9.94z"/></svg> Facebook</a>
       </div>
     </div>
   </div>
-  <div class="payment-badges">
-    <span class="payment-badge"><i data-lucide="credit-card"></i> Visa</span>
-    <span class="payment-badge"><i data-lucide="credit-card"></i> Mastercard</span>
-    <span class="payment-badge"><i data-lucide="shield-check"></i> Secured by Stripe</span>
-  </div>
   <div class="footer-bottom">
     © 2026 XYZ DIGITAL SOLUTION. All rights reserved.
-    <div class="footer-phone js-phone-text">+1 (520) 355-8870</div>
+    <div class="footer-phone js-phone-text">+880 1775-299956</div>
     <div class="footer-tagline"><span class="badge-dot"></span> <span id="footerTaglineText">Trust · Video · Web Presence — all in one place</span></div>
   </div>
 </footer>
 
-<a href="https://wa.me/15203558870" target="_blank" rel="noopener" class="whatsapp-fab js-whatsapp-link" aria-label="Chat on WhatsApp">
+<a href="https://wa.me/8801775299956" target="_blank" rel="noopener" class="whatsapp-fab js-whatsapp-link" aria-label="Chat on WhatsApp">
   <i data-lucide="message-circle"></i>
 </a>
 

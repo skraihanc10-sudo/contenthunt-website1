@@ -3,10 +3,10 @@
   --panel: #0d1326;
   --panel-2: #101830;
   --border: rgba(255,255,255,0.08);
-  --border-hover: rgba(45,226,230,0.35);
-  --accent: #2DE2E6;
-  --accent-2: #5CEBEE;
-  --ink: #04121A;
+  --border-hover: rgba(47,111,237,0.35);
+  --accent: #2F6FED;
+  --accent-2: #5B8DFF;
+  --ink: #FFFFFF;
   --text: #E7ECF5;
   --text-dim: #9DAAC3;
   --text-dimmer: #63708C;
@@ -30,7 +30,7 @@ input, textarea, select, button { font-family: inherit; }
   align-items: center;
   justify-content: center;
   padding: 20px;
-  background: radial-gradient(60% 60% at 50% 0%, rgba(45,226,230,0.08), transparent 70%), var(--bg);
+  background: radial-gradient(60% 60% at 50% 0%, rgba(47,111,237,0.08), transparent 70%), var(--bg);
 }
 .login-box {
   width: 100%;
@@ -46,7 +46,7 @@ input, textarea, select, button { font-family: inherit; }
 .login-mark {
   width: 44px; height: 44px;
   border-radius: 12px;
-  background: linear-gradient(135deg, #5CEBEE, #1FB8BE);
+  overflow: hidden;
   display: flex; align-items: center; justify-content: center;
   margin-bottom: 4px;
 }
@@ -82,10 +82,10 @@ input, textarea, select, button { font-family: inherit; }
   padding: 13px 24px;
   border-radius: 12px;
   cursor: pointer;
-  box-shadow: 0 10px 26px rgba(45,226,230,0.22);
+  box-shadow: 0 10px 26px rgba(47,111,237,0.22);
   transition: background 0.3s cubic-bezier(0.16,1,0.3,1), transform 0.3s cubic-bezier(0.16,1,0.3,1), box-shadow 0.3s ease;
 }
-.btn-primary:hover { background: var(--accent-2); transform: translateY(-2px); box-shadow: 0 14px 34px rgba(45,226,230,0.32); }
+.btn-primary:hover { background: var(--accent-2); transform: translateY(-2px); box-shadow: 0 14px 34px rgba(47,111,237,0.32); }
 .btn-primary:active { transform: scale(0.97); }
 .btn-outline {
   background: transparent;
@@ -138,7 +138,7 @@ input, textarea, select, button { font-family: inherit; }
 }
 .nav-btn i { width: 17px; height: 17px; flex-shrink: 0; }
 .nav-btn:hover { background: rgba(255,255,255,0.04); color: var(--text); }
-.nav-btn.active { background: rgba(45,226,230,0.1); color: var(--accent); }
+.nav-btn.active { background: rgba(47,111,237,0.1); color: var(--accent); }
 .nav-btn.active::before {
   content: "";
   position: absolute;
@@ -225,7 +225,7 @@ input, textarea, select, button { font-family: inherit; }
   padding: 3px 9px; border-radius: 999px;
 }
 .review-status.pending { background: rgba(255,197,61,0.15); color: #FFC53D; }
-.review-status.approved { background: rgba(45,226,230,0.12); color: var(--accent); }
+.review-status.approved { background: rgba(47,111,237,0.12); color: var(--accent); }
 .review-date { font-size: 12px; color: var(--text-dimmer); }
 
 .toast {
